@@ -4,6 +4,9 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>York-Simcoe — Sex Trafficking Screener (YST) </title>
+<link rel="manifest" href="manifest.webmanifest"/>
+<link rel="apple-touch-icon" href="icons/icon-180.png"/>
+<meta name="theme-color" content="#ffffff"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Serif:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
@@ -64,6 +67,9 @@
     .cta-card{display:inline-flex; flex-direction:column; align-items:center; gap:8px; padding:12px; border-radius:16px; background:var(--cream); box-shadow:var(--shadow); border-radius:var(--radius-lg);}
     .btn-primary{display:block; min-width:200px; text-align:center; background:var(--yu-red); color:#fff; border-radius:18px; height:44px; padding:0 22px; font:600 15px/44px "IBM Plex Sans",sans-serif; border:0; box-shadow:0 6px 14px rgba(227,24,55,.25);}
     .cta-note{font-size:13px; color:#3a3735} .cta-note strong{ color:#000}
+    .add-home{display:flex; align-items:center; gap:8px; margin:14px 0 0; padding:8px 14px 8px 10px; border:1px solid var(--line); border-radius:999px; background:#fff; color:var(--teal-dark); font:600 14px/1 "IBM Plex Sans",sans-serif; cursor:pointer}
+    .add-home[hidden]{display:none}
+    .add-home svg{width:18px; height:18px; flex:none}
     .hero-media{position:relative}
     .hero-img{width:100%; aspect-ratio:1/1; object-fit:cover; border-radius: var(--radius-lg); display:block; filter:brightness(.7);}
     .callout{position:absolute; left:-30px; top: auto; bottom: 40px; width:300px; background: var(--teal); color: var(--ink); border-radius: var(--radius-lg); padding: 14px; box-shadow: var(--shadow-md); font-size:15px; line-height:1.35;}
@@ -376,6 +382,7 @@ section#resources{ padding-bottom: 16px; } /* tighten space below the grid */
 <a class="btn-primary" href="screener/" rel="noopener" target="_blank">Start Screening</a>
 <div class="cta-note"><strong>No data</strong> is ever saved</div>
 </div>
+<button class="add-home" hidden id="add-home" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 8v6M9 11h6"/></svg>Add to home screen</button>
 </section>
 <section aria-label="Illustrative image" class="hero-media">
 <img alt="Silhouetted person in a dark room" class="hero-img" src="hero.jpg"/>
@@ -598,6 +605,12 @@ section#resources{ padding-bottom: 16px; } /* tighten space below the grid */
 <div class="res-title">Sex Trafficking &amp; Child Welfare</div>
 <div class="res-cta"><a href="YST 1-Pager - ST and CW.pdf" rel="noopener" target="_blank">Open PDF</a></div>
 </div>
+</article><article class="res-card">
+<div class="res-media" style="background: var(--yu-red); background-image: url('familial.jpg'); background-size: cover; background-position: center;"></div>
+<div class="res-body">
+<div class="res-title">Familial Sex Trafficking</div>
+<div class="res-cta"><a href="YST 1-Pager - YST &amp; Familial Sex Trafficking.pdf" rel="noopener" target="_blank">Open PDF</a></div>
+</div>
 </article><article class="res-card"><div class="res-media" style="background: var(--ink-2); background-image: url('how-to-use.jpg'); background-size: cover; background-position: center;"></div><div class="res-body"><div class="res-title">How to use the YST</div><div class="res-cta"><a href="YST 1-Pager - How to use .pdf" rel="noopener" target="_blank">Open PDF</a></div></div></article><article class="res-card">
 <div class="res-media" style="background: var(--teal); background-image: url('pdf-file.jpg'); background-size: cover; background-position: center;"></div>
 <div class="res-body">
@@ -695,5 +708,6 @@ section#resources{ padding-bottom: 16px; } /* tighten space below the grid */
   });
 })();
 </script>
-<footer class="site-footer"><p>Developed by the Teen Relationships Lab at York University in partnership with York Region CAS and Simcoe-Muskoka Family Connexions.</p><p>© 2025 Teen Relationships Lab, York University. No distribution of this tool outside your agency.</p></footer></body>
+<footer class="site-footer"><p>Developed by the Teen Relationships Lab at York University in partnership with York Region CAS and Simcoe-Muskoka Family Connexions.</p><p>© 2025 Teen Relationships Lab, York University. No distribution of this tool outside your agency.</p></footer><script src="add-home.js"></script>
+</body>
 </html>
