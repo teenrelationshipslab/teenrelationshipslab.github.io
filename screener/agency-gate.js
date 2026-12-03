@@ -6,7 +6,7 @@
  */
 (function () {
   var ENDPOINT = '';
-  var AGENCIES = ['Agency A', 'Agency B', 'Agency C'];
+  var AGENCIES = ['Ontario Child Welfare Agency', 'Other Child Welfare Agency', 'Youth Justice', 'Mental Health', 'School'];
   var LAST_KEY = 'yst_last_agency';   // pre-highlights the last choice on this device
 
   // Only ask when there are results to show.
