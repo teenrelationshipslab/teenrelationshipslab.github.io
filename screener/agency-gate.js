@@ -64,8 +64,7 @@
     back.className = 'ag-back';
     back.innerHTML =
       '<div class="ag-card" role="dialog" aria-modal="true" aria-labelledby="ag-title">' +
-      '<h2 id="ag-title">Which agency are you with?</h2>' +
-      '<p class="ag-sub">One tap, then your results open.</p>' +
+      '<h2 id="ag-title">Where are you from?</h2>' +
       '<div class="ag-list">' +
       AGENCIES.map(function (a) {
         return '<button type="button" class="ag-opt' + (a === last ? ' last' : '') + '" data-agency="' + esc(a) + '">' +
@@ -76,8 +75,7 @@
       '<button type="submit">Continue</button></form>' +
       '</div>' +
       '<p class="ag-note">We record only your agency and the date, to see who uses the YST. ' +
-      'Your screening answers never leave this device.' +
-      (ENDPOINT ? '' : '<br><strong>Mockup:</strong> nothing is sent anywhere yet.') + '</p>' +
+      'Your screening answers never leave this device.</p>' +
       '</div>';
 
     function done(agency) {
