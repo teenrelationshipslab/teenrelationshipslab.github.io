@@ -6,7 +6,7 @@
  */
 (function () {
   var ENDPOINT = '';
-  var AGENCIES = ['Ontario Child Welfare Agency', 'Other Child Welfare Agency', 'Youth Justice', 'Mental Health', 'School'];
+  var AGENCIES = ['Ontario Child Welfare Agency', 'Other Child Welfare Agency', 'Youth Justice', 'Mental Health Sector', 'Education System'];
   var LAST_KEY = 'yst_last_agency';   // pre-highlights the last choice on this device
 
   // Only ask when there are results to show.
@@ -38,7 +38,6 @@
     '  color:var(--ink-soft,#34302F);font:600 16px "IBM Plex Sans",system-ui,sans-serif;text-align:left;cursor:pointer;',
     '  transition:border-color .15s,box-shadow .15s,background .15s}',
     '.ag-opt:hover{border-color:var(--york-red,#E31837);box-shadow:0 8px 22px rgba(30,24,20,.06)}',
-    '.ag-opt::after{content:"\\203A";font-size:22px;line-height:1;color:var(--muted-2,#8E8581)}',
     '.ag-opt.last{border-color:var(--york-red,#E31837);background:var(--york-red-soft,#FFF0F3)}',
     '.ag-opt .ag-tag{margin-left:auto;margin-right:10px;font-size:12px;font-weight:600;color:var(--york-red-dark,#A70F1D)}',
     '.ag-other{display:none;gap:8px;margin-top:2px}',
@@ -64,7 +63,7 @@
     back.className = 'ag-back';
     back.innerHTML =
       '<div class="ag-card" role="dialog" aria-modal="true" aria-labelledby="ag-title">' +
-      '<h2 id="ag-title">Where are you from?</h2>' +
+      '<h2 id="ag-title">Where do you work?</h2>' +
       '<div class="ag-list">' +
       AGENCIES.map(function (a) {
         return '<button type="button" class="ag-opt' + (a === last ? ' last' : '') + '" data-agency="' + esc(a) + '">' +
