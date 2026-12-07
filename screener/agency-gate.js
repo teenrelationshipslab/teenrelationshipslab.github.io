@@ -60,8 +60,8 @@
       '<div class="ag-card" role="dialog" aria-modal="true" aria-labelledby="ag-title">' +
       '<p class="ag-kicker">Thanks for completing the screener</p>' +
       '<h2 id="ag-title">Where do you work?</h2>' +
-      '<p class="ag-sub">Please tell us before you see the results. The YST is a free, open-access tool, ' +
-      'and as we continue to develop it, we want to understand who is using it.</p>' +
+      '<p class="ag-sub">The YST is a free, open-access tool. Please let us know where you work ' +
+      'to help us understand who is using the YST.</p>' +
       '<div class="ag-list">' +
       AGENCIES.map(function (a) {
         return '<button type="button" class="ag-opt" data-agency="' + esc(a) + '">' + esc(a) + '</button>';
