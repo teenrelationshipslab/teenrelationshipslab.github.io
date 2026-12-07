@@ -7,7 +7,6 @@
 (function () {
   var ENDPOINT = '';
   var AGENCIES = ['Ontario Child Welfare Agency', 'Other Child Welfare Agency', 'Youth Justice', 'Mental Health Sector', 'Education System'];
-  var LAST_KEY = 'yst_last_agency';   // pre-highlights the last choice on this device
 
   // Only ask when there are results to show.
   var hasResults = ['factor1_score', 'factor2_score'].some(function (k) {
@@ -16,7 +15,6 @@
   if (!hasResults) return;
 
   function record(agency) {
-    try { localStorage.setItem(LAST_KEY, agency); } catch (e) {}
     if (!ENDPOINT) return;
     var body = JSON.stringify({ agency: agency, date: new Date().toISOString().slice(0, 10) });
     if (!(navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, new Blob([body], { type: 'text/plain' })))) {
@@ -30,16 +28,15 @@
     '  background:rgba(247,243,239,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}',
     '.ag-card{width:min(420px,100%);background:#fff;border:1px solid var(--border,#E5DED6);border-radius:24px;',
     '  box-shadow:0 22px 60px rgba(30,24,20,.14);padding:24px 20px 18px}',
-    '.ag-card h2{margin:0 0 4px;font-size:20px;line-height:1.25;font-weight:700;color:var(--ink,#171717)}',
-    '.ag-card .ag-sub{margin:0 0 16px;font-size:14px;color:var(--muted,#68605D)}',
+    '.ag-card .ag-kicker{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--york-red-dark,#A70F1D)}',
+    '.ag-card h2{margin:0 0 8px;font-size:20px;line-height:1.25;font-weight:700;color:var(--ink,#171717)}',
+    '.ag-card .ag-sub{margin:0 0 16px;font-size:14px;line-height:1.5;color:var(--muted,#68605D)}',
     '.ag-list{display:grid;gap:8px}',
     '.ag-opt{appearance:none;display:flex;align-items:center;justify-content:space-between;width:100%;min-height:50px;',
     '  padding:12px 16px;border-radius:14px;border:1px solid var(--border-strong,#D3C8BE);background:#fff;',
     '  color:var(--ink-soft,#34302F);font:600 16px "IBM Plex Sans",system-ui,sans-serif;text-align:left;cursor:pointer;',
     '  transition:border-color .15s,box-shadow .15s,background .15s}',
     '.ag-opt:hover{border-color:var(--york-red,#E31837);box-shadow:0 8px 22px rgba(30,24,20,.06)}',
-    '.ag-opt.last{border-color:var(--york-red,#E31837);background:var(--york-red-soft,#FFF0F3)}',
-    '.ag-opt .ag-tag{margin-left:auto;margin-right:10px;font-size:12px;font-weight:600;color:var(--york-red-dark,#A70F1D)}',
     '.ag-other{display:none;gap:8px;margin-top:2px}',
     '.ag-other.on{display:flex}',
     '.ag-other input{flex:1;min-width:0;min-height:48px;padding:0 14px;border-radius:14px;border:1px solid var(--border-strong,#D3C8BE);',
@@ -54,8 +51,6 @@
   function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   function open() {
-    var last = null;
-    try { last = localStorage.getItem(LAST_KEY); } catch (e) {}
     var main = document.querySelector('main');
     if (main) main.setAttribute('inert', '');
 
@@ -63,11 +58,13 @@
     back.className = 'ag-back';
     back.innerHTML =
       '<div class="ag-card" role="dialog" aria-modal="true" aria-labelledby="ag-title">' +
+      '<p class="ag-kicker">Thanks for completing the screener</p>' +
       '<h2 id="ag-title">Where do you work?</h2>' +
+      '<p class="ag-sub">Please tell us before you see the results. The YST is a free, open-access tool, ' +
+      'and as we continue to develop it, we want to understand who is using it.</p>' +
       '<div class="ag-list">' +
       AGENCIES.map(function (a) {
-        return '<button type="button" class="ag-opt' + (a === last ? ' last' : '') + '" data-agency="' + esc(a) + '">' +
-          esc(a) + (a === last ? '<span class="ag-tag">Last time</span>' : '') + '</button>';
+        return '<button type="button" class="ag-opt" data-agency="' + esc(a) + '">' + esc(a) + '</button>';
       }).join('') +
       '<button type="button" class="ag-opt" data-other>Other</button>' +
       '<form class="ag-other"><input type="text" maxlength="80" placeholder="Agency name (optional)" aria-label="Agency name" />' +
@@ -98,8 +95,7 @@
     });
 
     document.body.appendChild(back);
-    var first = back.querySelector('.ag-opt.last') || back.querySelector('.ag-opt');
-    first.focus({ preventScroll: true });
+    back.querySelector('.ag-opt').focus({ preventScroll: true });
   }
 
   if (document.readyState !== 'loading') open();
