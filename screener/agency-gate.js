@@ -6,7 +6,7 @@
  * Empty = nothing is sent.
  */
 (function () {
-  var ENDPOINT = '';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxC11Z46YJ6krpaO1pVFx73D7_0LWHnhzd33h9eyNLAovLg1aYrEwiPfzRgKJ60TTE/exec';
   var AGENCIES = ['Ontario Child Welfare Agency', 'Other Child Welfare Agency', 'Youth Justice', 'Mental Health Sector', 'Education System'];
 
   // Only ask when there are results to show.
