@@ -1,8 +1,9 @@
-/* Agency question shown before the results (MOCKUP, branch agency-gate).
+/* Agency question shown before the results.
  * One tap on an agency opens the results. "Other" asks for a name (optional).
  * Only the agency and the date are recorded, never any screening answers.
  *
- * ENDPOINT: where the choice is sent. Empty = nothing is sent (mockup).
+ * ENDPOINT: the Google Sheet's Apps Script web app (tools/agency-sheet.gs).
+ * Empty = nothing is sent.
  */
 (function () {
   var ENDPOINT = '';
@@ -16,10 +17,10 @@
 
   function record(agency) {
     if (!ENDPOINT) return;
-    var body = JSON.stringify({ agency: agency, date: new Date().toISOString().slice(0, 10) });
-    if (!(navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, new Blob([body], { type: 'text/plain' })))) {
-      fetch(ENDPOINT, { method: 'POST', body: body, keepalive: true, mode: 'no-cors' }).catch(function () {});
-    }
+    var body = JSON.stringify({ agency: agency });
+    // No cookies: Apps Script can fail for visitors signed in to several Google accounts.
+    // keepalive lets it finish if the page is closed straight away.
+    fetch(ENDPOINT, { method: 'POST', body: body, keepalive: true, mode: 'no-cors', credentials: 'omit' }).catch(function () {});
   }
 
   var css = document.createElement('style');
